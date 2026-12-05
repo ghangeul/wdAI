@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#FFF8EE" />
+    <title>wdAI 我的爱 — Singapore Senior Daily AI Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-header">
+        <div class="brand-row">
+          <div class="brand">
+            <div class="brand-badge">☕</div>
+            <div>
+              <h1>wdAI 我的爱</h1>
+              <p>Your Daily Singapore AI Buddy</p>
+            </div>
+          </div>
+          <div class="access-controls">
+            <button id="btnTextSize" class="mini-btn" title="Make text larger">A+</button>
+            <button id="btnVoiceSpeed" class="mini-btn" title="Slow voice speed">🐢 Slow</button>
+          </div>
+        </div>
+        <div class="lang-row" id="langRow">
+          <button class="lang-pill active" data-lang="en">English</button>
+          <button class="lang-pill" data-lang="zh">华语</button>
+          <button class="lang-pill" data-lang="ms">Melayu</button>
+          <button class="lang-pill" data-lang="ta">தமிழ்</button>
+        </div>
+      </header>
+
+      <div class="confidence-strip">
+        <div class="confidence-text" id="confidenceText">🌱 AI Confidence Today: 0 / 6 skills</div>
+        <div class="confidence-dots" id="confidenceDots"></div>
+      </div>
+
+      <nav class="rhythm-nav" id="rhythmNav" aria-label="Daily Activities"></nav>
+
+      <main class="main-stage" id="mainStage"></main>
+
+      <div class="bottom-dock">
+        <button id="btnTalkDock" class="dock-btn talk">🎙️ Press to Talk</button>
+        <button id="btnPhotoDock" class="dock-btn camera">📷 Snap Photo</button>
+      </div>
+    </div>
+
+    <!-- Hidden file inputs for camera / photo upload -->
+    <input id="dinnerFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
+    <input id="scamFileInput" type="file" accept="image/*" class="hidden" />
+
+    <!-- Voice Companion Modal -->
+    <div id="voiceModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>🎙️ Talk to wdAI</h3>
+          <button class="close-btn" data-close="voiceModal">✕ Close</button>
+        </div>
+        <p class="hero-sub">Tap the big green button and speak naturally in English, Singlish, Mandarin, Malay, or Tamil.</p>
+        <button id="btnStartVoice" class="big-btn primary">🎙️ Tap &amp; Speak Now</button>
+        <div id="voiceCaption" class="caption-box">Your words will appear here in big print...</div>
+        <div id="voiceReplyBox" class="item-card hidden"></div>
+        <div style="margin-top:12px;">
+          <input id="voiceFallbackInput" class="big-input" placeholder="Or type a quick question here..." />
+          <div class="btn-stack">
+            <button id="btnSendTextAsk" class="big-btn soft">Ask wdAI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Photo Chooser Modal -->
+    <div id="photoModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>📷 What would you like to snap?</h3>
+          <button class="close-btn" data-close="photoModal">✕ Close</button>
+        </div>
+        <div class="btn-stack">
+          <button id="btnQuickDinnerPhoto" class="big-btn radio">🎙️ Snap Dinner → Radio DJ Nutrition Podcast</button>
+          <button id="btnQuickScamPhoto" class="big-btn danger">🛡️ Check a Suspicious SMS Screenshot</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
